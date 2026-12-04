@@ -104,8 +104,40 @@ function TabRoute() {
   return <TabPlaceholder tab={tab} />;
 }
 
+// Service permanently discontinued — every route renders this instead of the
+// app. See the early return at the top of App() below.
+function ShutdownNotice() {
+  return (
+    <div style={{
+      minHeight: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      textAlign: 'center',
+      padding: '2rem',
+      background: '#06101F',
+      color: '#e4c17b',
+      fontFamily: 'Inter, sans-serif',
+    }}>
+      <div style={{ maxWidth: 560 }}>
+        <h1 style={{ fontSize: '1.75rem', marginBottom: '1rem', color: '#fff' }}>
+          Trojan Battalion site has been permanently taken down
+        </h1>
+        <p style={{ fontSize: '1.05rem', lineHeight: 1.6, color: '#c9d4e3' }}>
+          This service is no longer available. All features, portals, and data
+          associated with this site have been permanently discontinued and removed.
+        </p>
+        <p style={{ marginTop: '2rem', color: '#e4c17b' }}>Merry Christmas.</p>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const location = useLocation();
+
+  // Service permanently discontinued — every route shows the shutdown notice.
+  return <ShutdownNotice />;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
